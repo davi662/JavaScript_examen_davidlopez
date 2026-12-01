@@ -57,6 +57,8 @@ function actualizarHeader() {
 
 function vistaLogin() {
   
+
+
   if (estaAutenticado()) {
     location.hash = "#/usuarios";
     return;
@@ -74,6 +76,9 @@ function vistaLogin() {
     </section>
   `;
 
+
+
+
   document.getElementById("form-login").addEventListener("submit", (e) => {
     e.preventDefault(); 
     const email = document.getElementById("email").value.trim();
@@ -86,6 +91,7 @@ function vistaLogin() {
     }
   });
 }
+
 
 
 
