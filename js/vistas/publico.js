@@ -2,6 +2,7 @@ let examenActual = null;
 let estudianteActual = null;
 let resultadoActual = null;  
 let examenTerminado = false;
+let permisoPresentar = false;
 
 function vistaInicio() {
   const examenes = leer("exams").filter(ex => ex.preguntas.length > 0);
@@ -72,12 +73,21 @@ function vistaDatos() {
       return;
     }
 
+    //si la id no esta registrada, no puede hacer el examen
+    const usuarioregistrado = leer("users").some(p => p.id === id  )
+    
     // ¿Ya presentó este examen?
     const yaLoPresento = leer("results").some(
       r => r.codigoExamen === examenActual.codigo && r.idEstudiante === id
     );
+
+    
+
     if (yaLoPresento) {
       error.textContent = "Usted ya presentó este examen. Solo se permite un intento.";
+      return;
+    } else if (!usuarioregistrado){
+      error.textContent ="usted no esta registrado, no puede hacer el examen";
       return;
     }
 
@@ -85,7 +95,12 @@ function vistaDatos() {
     location.hash = "#/presentar";
   });
 }
+
+
+
+
 function vistaPresentar() {
+
   if (!examenActual || !estudianteActual) { location.hash = "#/examenes"; return; }
   examenTerminado = false;
 

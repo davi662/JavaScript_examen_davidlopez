@@ -20,6 +20,7 @@ function vistaUsuarios() {
             <option value="">Seleccione el cargo</option>
             <option value="administrativo">Administrativo</option>
             <option value="docente">Docente</option>
+            <option value="estudiante">Estudiante</option>
           </select>
           <input id="u-password" type="password" placeholder="Contraseña" required>
           <p class="error" id="error-usuario"></p>
